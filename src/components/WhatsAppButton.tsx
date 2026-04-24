@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 const WhatsAppButton = () => {
   return (
     <motion.a
-      href="https://wa.me/8801721118989?text=Hello%2C%20I%27d%20like%20to%20know%20more%20about%20Hotel%20Gulshan%20Palace%2C%20Banani%20Dhaka"
+      href="https://wa.me/8801718624234?text=Hello%2C%20I%27d%20like%20to%20book%20a%20room%20at%20The%20Ambassador%20Hotel%20Dhanmondi%2C%20Dhaka"
       target="_blank"
       rel="noopener noreferrer"
       initial={{ scale: 0 }}

@@ -8,10 +8,10 @@ import { Calendar } from '@/components/ui/calendar';
 import { supabase } from '@/integrations/supabase/client';
 
 const roomTypes = [
-  { value: 'deluxe-couple', en: 'Deluxe Couple Room', bn: 'ডিলাক্স কাপল রুম' },
-  { value: 'premium-twin', en: 'Premium Twin Room', bn: 'প্রিমিয়াম টুইন রুম' },
+  { value: 'standard', en: 'Standard Room', bn: 'স্ট্যান্ডার্ড রুম' },
+  { value: 'deluxe', en: 'Deluxe Room', bn: 'ডিলাক্স রুম' },
   { value: 'executive-suite', en: 'Executive Suite', bn: 'এক্সিকিউটিভ স্যুট' },
-  { value: 'banquet-event', en: 'Banquet / Event Booking', bn: 'ব্যাঙ্কোয়েট / ইভেন্ট বুকিং' },
+  { value: 'convention-hall', en: 'Dhanmondi Convention Hall', bn: 'ধানমন্ডি কনভেনশন হল' },
 ];
 
 const steps = [
@@ -26,7 +26,7 @@ const BookingSection = () => {
   const [step, setStep] = useState(0);
   const [checkIn, setCheckIn] = useState<Date>();
   const [checkOut, setCheckOut] = useState<Date>();
-  const [roomType, setRoomType] = useState('deluxe-couple');
+  const [roomType, setRoomType] = useState('standard');
   const [guests, setGuests] = useState('2');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -70,7 +70,7 @@ const BookingSection = () => {
 
     const msg = `🏨 *The Ambassador Hotel Dhanmondi - Booking*\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n📅 Check-in: ${checkIn?.toLocaleDateString()}\n📅 Check-out: ${checkOut?.toLocaleDateString()}\n🏠 Room: ${room?.en}\n👥 Guests: ${guests}\n📝 Notes: ${notes || 'N/A'}`;
     const encoded = encodeURIComponent(msg);
-    window.open(`https://wa.me/8801721118989?text=${encoded}`, '_blank');
+    window.open(`https://wa.me/8801718624234?text=${encoded}`, '_blank');
   };
 
   return (

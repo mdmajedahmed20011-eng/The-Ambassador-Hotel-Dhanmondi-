@@ -43,7 +43,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => scrollTo('hero')}>
-            <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary p-0.5 shadow-lg ring-2 ring-accent">
+            <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary p-0.5 shadow-lg ring-2 ring-accent overflow-hidden">
               <img src={logo} alt="The Ambassador Hotel" className="w-full h-full object-cover rounded-full" />
             </div>
             <div className="leading-tight">
@@ -70,12 +70,12 @@ const Navbar = () => {
 
           <div className="flex items-center gap-2">
             <a
-              href="tel:+8801631317777"
+              href="tel:+8801718624234"
               className="hidden md:flex items-center gap-1.5 px-3 py-1.5 text-sm text-white/85 hover:text-accent"
               aria-label="Call"
             >
               <Phone size={14} />
-              <span>01631-317777</span>
+              <span>01718-624234</span>
             </a>
             <button
               onClick={toggleLanguage}
@@ -119,6 +119,9 @@ const Navbar = () => {
                   {language === 'en' ? item.en : item.bn}
                 </button>
               ))}
+              <a href="tel:+8801718624234" className="px-4 py-3 text-white/85 hover:text-accent flex items-center gap-2">
+                <Phone size={14} /> 01718-624234
+              </a>
               <Button
                 onClick={() => scrollTo('booking')}
                 className="mt-2 bg-accent text-accent-foreground hover:bg-accent/90"

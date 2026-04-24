@@ -12,22 +12,22 @@ interface Review {
 
 const fallbackReviews: Review[] = [
   {
-    name: 'Rahim Ahmed', rating: 5,
-    text_en: 'Excellent location in the heart of Banani. Rooms are spacious, well-maintained, and the staff is highly professional. The breakfast spread was top quality. Highly recommended for business travelers.',
-    text_bn: 'বনানীর প্রাণকেন্দ্রে চমৎকার লোকেশন। রুম প্রশস্ত, সুসংরক্ষিত এবং স্টাফ অত্যন্ত পেশাদার। ব্রেকফাস্ট ছিল উচ্চমানের। বিজনেস ট্রাভেলারদের জন্য সুপারিশ করি।',
-    location_en: 'Dhaka', location_bn: 'ঢাকা',
+    name: 'Md. Rafiqul Islam', rating: 5,
+    text_en: 'Excellent hotel in the heart of Dhanmondi. The room was clean, well-maintained and comfortable. Complimentary breakfast was very good. Staff is friendly and professional. Highly recommended.',
+    text_bn: 'ধানমন্ডির প্রাণকেন্দ্রে চমৎকার হোটেল। রুম পরিষ্কার, সুসংরক্ষিত ও আরামদায়ক ছিল। কমপ্লিমেন্টারি ব্রেকফাস্ট ছিল খুবই ভালো। স্টাফ বন্ধুত্বপূর্ণ ও পেশাদার। অবশ্যই সুপারিশ করি।',
+    location_en: 'Chittagong', location_bn: 'চট্টগ্রাম',
   },
   {
     name: 'Nusrat Jahan', rating: 4,
-    text_en: 'We held our reception at the banquet hall — beautiful venue with attentive service. The decoration was elegant and the food was delicious. Guests were very impressed.',
-    text_bn: 'আমরা ব্যাঙ্কোয়েট হলে রিসেপশন আয়োজন করেছিলাম — চমৎকার ভেন্যু ও মনোযোগী সার্ভিস। সাজসজ্জা ছিল মার্জিত এবং খাবার ছিল সুস্বাদু। অতিথিরা অনেক মুগ্ধ হয়েছেন।',
-    location_en: 'Chattogram', location_bn: 'চট্টগ্রাম',
+    text_en: 'We arranged our reception at the Dhanmondi Convention Hall — beautiful venue with superb decoration and attentive service. The food was delicious and guests were very impressed.',
+    text_bn: 'আমরা ধানমন্ডি কনভেনশন হলে রিসেপশন আয়োজন করেছিলাম — চমৎকার ভেন্যু, সুন্দর সাজসজ্জা ও মনোযোগী সার্ভিস। খাবার ছিল সুস্বাদু এবং অতিথিরা অনেক মুগ্ধ হয়েছেন।',
+    location_en: 'Sylhet', location_bn: 'সিলেট',
   },
   {
     name: 'Karim Hossain', rating: 4,
-    text_en: 'Comfortable stay in a great Dhaka neighborhood. Easy access to embassies, restaurants and shopping. The free Wi-Fi was fast and the room had everything I needed.',
-    text_bn: 'ঢাকার দারুণ এলাকায় আরামদায়ক থাকা। দূতাবাস, রেস্তোরাঁ ও শপিং-এ সহজ যাতায়াত। ফ্রি ওয়াই-ফাই দ্রুত ছিল এবং রুমে আমার যা প্রয়োজন ছিল সব ছিল।',
-    location_en: 'Sylhet', location_bn: 'সিলেট',
+    text_en: 'Great location on Satmasjid Road with easy access to everything. The welcome drink and mineral water were a nice touch. Free parking was very convenient. Will stay again.',
+    text_bn: 'সাতমসজিদ রোডে দারুণ লোকেশন, সব কিছুতে সহজ যাতায়াত। ওয়েলকাম ড্রিংক ও মিনারেল ওয়াটার ছিল চমৎকার সুবিধা। ফ্রি পার্কিং খুবই সুবিধাজনক ছিল। আবার আসব।',
+    location_en: 'Rajshahi', location_bn: 'রাজশাহী',
   },
 ];
 
@@ -60,8 +60,8 @@ const TestimonialsSection = () => {
                 <Star key={i} size={20} className={i < 4 ? 'fill-gold text-gold' : 'fill-gold/30 text-gold/50'} />
               ))}
             </div>
-            <span className="text-foreground font-bold text-lg">3.9</span>
-            <span className="text-muted-foreground">— {t('Google Reviews', 'গুগল রিভিউ')}</span>
+            <span className="text-foreground font-bold text-lg">3.8</span>
+            <span className="text-muted-foreground">— {t('143 Google Reviews', '১৪৩টি গুগল রিভিউ')}</span>
           </div>
         </motion.div>
 

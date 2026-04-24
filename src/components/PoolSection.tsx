@@ -1,93 +1,135 @@
 import { motion } from 'framer-motion';
-import { UtensilsCrossed, Building2, Coffee, Sparkles } from 'lucide-react';
+import { Utensils, GlassWater, Coffee, Users, CheckCircle2, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
-import restaurant from '@/assets/restaurant.jpg';
-import banquet from '@/assets/banquet.jpg';
-import lounge from '@/assets/lounge.jpg';
+import banquetImg from '@/assets/banquet.jpg';
+import restaurantImg from '@/assets/restaurant.jpg';
 
 const PoolSection = () => {
   const { t } = useLanguage();
 
-  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToBooking = () => {
+    document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <section id="dining" className="py-20 lg:py-28 bg-gradient-luxury text-primary-foreground relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(42_88%_55%_/_0.18),transparent_60%)]" />
-      <div className="container mx-auto px-4 relative">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12 lg:mb-16">
-          <span className="inline-block text-accent text-sm font-bold tracking-[0.3em] uppercase mb-3">
-            {t('Signature Experiences', 'বিশেষ অভিজ্ঞতা')}
-          </span>
-          <h2 className="font-display text-4xl md:text-6xl font-semibold mb-4">
-            {t('Dining & Banquet', 'ডাইনিং ও ব্যাঙ্কোয়েট')}
-          </h2>
-          <div className="w-20 h-0.5 bg-accent mx-auto mb-5" />
-          <p className="text-primary-foreground/80 text-lg max-w-2xl mx-auto">
-            {t('Indulge in fine cuisine, host memorable celebrations and unwind in our refined lounge spaces',
-               'উন্নতমানের খাবার উপভোগ করুন, স্মরণীয় উৎসব আয়োজন করুন এবং আমাদের পরিশীলিত লাউঞ্জে আরাম করুন')}
-          </p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto">
-          <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-            className="relative rounded-3xl overflow-hidden h-[320px] sm:h-[420px] lg:h-auto lg:min-h-[560px] group shadow-elegant">
-            <img src={banquet} alt="The Ambassador Hotel banquet hall in Dhanmondi Dhaka" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-8">
-              <div className="flex items-center gap-2 text-accent mb-2">
-                <Building2 size={20} />
-                <span className="text-sm font-semibold tracking-[0.2em] uppercase">{t('Banquet Hall', 'ব্যাঙ্কোয়েট হল')}</span>
-              </div>
-              <h3 className="font-display text-3xl lg:text-4xl font-semibold mb-2 text-white">
-                {t('Weddings & Celebrations', 'বিয়ে ও উৎসব')}
-              </h3>
-              <p className="text-white/85 text-sm lg:text-base leading-relaxed">
-                {t('Our grand banquet hall hosts weddings, receptions, corporate conferences and private parties with elegant décor and full catering.',
-                   'আমাদের গ্র্যান্ড ব্যাঙ্কোয়েট হলে মার্জিত সাজসজ্জা ও পূর্ণ ক্যাটারিংসহ বিয়ে, রিসেপশন, কর্পোরেট কনফারেন্স ও প্রাইভেট পার্টি আয়োজিত হয়।')}
-              </p>
+    <section id="dining" className="py-20 lg:py-28 overflow-hidden bg-secondary/20">
+      <div className="container mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-24">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="relative"
+          >
+            <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
+              <img src={banquetImg} alt="Dhanmondi Convention Hall" className="w-full h-full object-cover" />
+            </div>
+            <div className="absolute -bottom-6 -right-6 lg:-right-10 bg-accent text-accent-foreground p-6 rounded-2xl shadow-xl max-w-[240px]">
+              <Users className="mb-3" size={32} />
+              <h4 className="font-display text-xl font-bold mb-1">{t('Large Capacity', 'বিশাল ধারণক্ষমতা')}</h4>
+              <p className="text-xs opacity-90 leading-relaxed">{t('Host your weddings, corporate events and celebrations in our grand hall.', 'আমাদের গ্র্যান্ড হলে আপনার বিয়ে, কর্পোরেট ইভেন্ট এবং উৎসবের আয়োজন করুন।')}</p>
             </div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2 gap-4 sm:gap-6">
-            <div className="relative rounded-3xl overflow-hidden h-[240px] sm:h-full lg:min-h-[270px] group shadow-elegant">
-              <img src={restaurant} alt="Multi-cuisine restaurant at The Ambassador Hotel" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-5 lg:p-6">
-                <div className="flex items-center gap-2 text-accent mb-1">
-                  <UtensilsCrossed size={18} />
-                  <span className="text-xs font-semibold tracking-[0.2em] uppercase">{t('Restaurant', 'রেস্তোরাঁ')}</span>
-                </div>
-                <h3 className="font-display text-2xl lg:text-3xl font-semibold text-white">
-                  {t('Multi-Cuisine Dining', 'মাল্টি-কুইজিন ডাইনিং')}
-                </h3>
-              </div>
-            </div>
-
-            <div className="relative rounded-3xl overflow-hidden h-[240px] sm:h-full lg:min-h-[270px] group shadow-elegant">
-              <img src={lounge} alt="Elegant lounge area at The Ambassador Hotel" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-5 lg:p-6">
-                <div className="flex items-center gap-2 text-accent mb-1">
-                  <Sparkles size={18} />
-                  <span className="text-xs font-semibold tracking-[0.2em] uppercase">{t('Lounge', 'লাউঞ্জ')}</span>
-                </div>
-                <h3 className="font-display text-2xl lg:text-3xl font-semibold text-white">
-                  {t('Relax & Unwind', 'বিশ্রাম ও আরাম')}
-                </h3>
-              </div>
-            </div>
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <span className="inline-block text-accent text-sm font-bold tracking-[0.3em] uppercase mb-3">
+              {t('Events & Celebrations', 'ইভেন্ট ও উৎসব')}
+            </span>
+            <h2 className="font-display text-4xl md:text-6xl font-semibold text-foreground mb-6">
+              {t('Dhanmondi Convention Hall', 'ধানমন্ডি কনভেনশন হল')}
+            </h2>
+            <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+              {t(
+                'One of the premier event venues in Dhanmondi. Our state-of-the-art convention hall is perfect for weddings, engagements, seminars, and corporate meetings with professional catering and modern facilities.',
+                'ধানমন্ডির অন্যতম প্রধান ইভেন্ট ভেন্যু। আমাদের অত্যাধুনিক কনভেনশন হল বিয়ে, বাগদান, সেমিনার এবং কর্পোরেট মিটিংয়ের জন্য উপযুক্ত, সাথে রয়েছে পেশাদার ক্যাটারিং এবং আধুনিক সুযোগ-সুবিধা।'
+              )}
+            </p>
+            <ul className="grid sm:grid-cols-2 gap-4 mb-10">
+              {[
+                { en: 'Elegant Decoration', bn: 'মার্জিত সাজসজ্জা' },
+                { en: 'Central Air Conditioning', bn: 'সেন্ট্রাল এয়ার কন্ডিশনিং' },
+                { en: 'Professional Sound System', bn: 'পেশাদার সাউন্ড সিস্টেম' },
+                { en: 'Customized Menu', bn: 'কাস্টমাইজড মেনু' },
+                { en: 'Ample Car Parking', bn: 'পর্যাপ্ত কার পার্কিং' },
+                { en: 'Security & Backup Power', bn: 'নিরাপত্তা ও ব্যাকআপ পাওয়ার' },
+              ].map((item, i) => (
+                <li key={i} className="flex items-center gap-2 text-sm text-foreground font-medium">
+                  <CheckCircle2 className="text-accent" size={18} />
+                  {t(item.en, item.bn)}
+                </li>
+              ))}
+            </ul>
+            <Button onClick={scrollToBooking} className="bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground font-semibold px-8 py-6 rounded-xl transition-all">
+              {t('Book Your Event', 'ইভেন্ট বুক করুন')}
+            </Button>
           </motion.div>
         </div>
 
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mt-12">
-          <Button size="lg" onClick={() => scrollTo('booking')}
-            className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-glow font-semibold px-8 py-6 text-base">
-            <Coffee className="mr-2" size={18} />
-            {t('Reserve Your Stay', 'এখনই বুক করুন')}
-          </Button>
-        </motion.div>
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="order-2 lg:order-1"
+          >
+            <span className="inline-block text-accent text-sm font-bold tracking-[0.3em] uppercase mb-3">
+              {t('Fine Dining', 'ফাইন ডাইনিং')}
+            </span>
+            <h2 className="font-display text-4xl md:text-6xl font-semibold text-foreground mb-6">
+              {t('In-House Restaurant', 'ইন-হাউস রেস্তোরাঁ')}
+            </h2>
+            <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+              {t(
+                'Savor the flavors of authentic Bangladeshi cuisine and international dishes prepared by our master chefs. Enjoy a complimentary breakfast, welcome drink, and premium mineral water as part of your stay.',
+                'আমাদের মাস্টার শেফদের প্রস্তুতকৃত খাঁটি বাংলাদেশি এবং আন্তর্জাতিক খাবারের স্বাদ নিন। আপনার থাকার অংশ হিসেবে কমপ্লিমেন্টারি ব্রেকফাস্ট, ওয়েলকাম ড্রিংক এবং প্রিমিয়াম মিনারেল ওয়াটার উপভোগ করুন।'
+              )}
+            </p>
+            <div className="flex flex-wrap gap-6 mb-10">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
+                  <Coffee className="text-accent" size={24} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm">{t('Breakfast', 'ব্রেকফাস্ট')}</h4>
+                  <p className="text-xs text-muted-foreground">{t('Daily 7:30 AM - 10:30 AM', 'প্রতিদিন সকাল ৭:৩০ - ১০:৩০')}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
+                  <Utensils className="text-accent" size={24} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm">{t('Multi-Cuisine', 'মাল্টি-কুইজিন')}</h4>
+                  <p className="text-xs text-muted-foreground">{t('Lunch & Dinner Menu', 'দুপুরের খাবার ও ডিনার মেনু')}</p>
+                </div>
+              </div>
+            </div>
+            <Button variant="outline" onClick={scrollToBooking} className="border-accent text-accent hover:bg-accent hover:text-accent-foreground font-semibold px-8 py-6 rounded-xl transition-all">
+              {t('Explore Menu', 'মেনু দেখুন')}
+            </Button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="relative order-1 lg:order-2"
+          >
+            <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
+              <img src={restaurantImg} alt="Hotel Restaurant" className="w-full h-full object-cover" />
+            </div>
+            <div className="absolute -top-6 -left-6 bg-primary text-primary-foreground p-6 rounded-2xl shadow-xl">
+              <Sparkles className="mb-3 text-accent" size={32} />
+              <h4 className="font-display text-xl font-bold mb-1">{t('Premium Taste', 'প্রিমিয়াম স্বাদ')}</h4>
+              <p className="text-xs opacity-80 leading-relaxed">{t('Authentic flavors and elegant ambiance.', 'খাঁটি স্বাদ এবং মার্জিত পরিবেশ।')}</p>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

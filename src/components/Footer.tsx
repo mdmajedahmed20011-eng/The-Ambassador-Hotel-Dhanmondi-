@@ -1,4 +1,4 @@
-import { Facebook, Phone, MapPin, MessageCircle } from 'lucide-react';
+import { Facebook, Phone, MapPin, MessageCircle, Clock, Instagram } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import logo from '@/assets/logo.jpg';
 
@@ -14,7 +14,6 @@ const navItems = [
 
 const Footer = () => {
   const { t, language } = useLanguage();
-
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
@@ -23,7 +22,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-3 gap-10">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-full bg-primary p-0.5 ring-2 ring-accent">
+              <div className="w-12 h-12 rounded-full bg-primary p-0.5 ring-2 ring-accent overflow-hidden">
                 <img src={logo} alt="The Ambassador Hotel Logo" className="w-full h-full object-cover rounded-full" />
               </div>
               <div>
@@ -34,10 +33,14 @@ const Footer = () => {
             <p className="text-primary-foreground/70 text-sm leading-relaxed italic mb-2">
               {t('"Enjoy Your Luxurious Life"', '"বিলাসবহুল জীবন উপভোগ করুন"')}
             </p>
-            <p className="text-primary-foreground/60 text-sm leading-relaxed">
-              {t('A modern luxury business budget hotel in Dhanmondi with elegant rooms, fine dining and warm hospitality in the heart of Dhaka.',
-                 'ধানমন্ডিতে একটি আধুনিক বিলাসবহুল বিজনেস বাজেট হোটেল — মার্জিত রুম, ফাইন ডাইনিং ও আন্তরিক আতিথেয়তাসহ ঢাকার প্রাণকেন্দ্রে।')}
+            <p className="text-primary-foreground/60 text-sm leading-relaxed mb-4">
+              {t('A modern luxury business hotel in Dhanmondi with elegant rooms, fine dining, Dhanmondi Convention Hall, and warm Bangladeshi hospitality in the heart of Dhaka.',
+                 'ধানমন্ডিতে একটি আধুনিক বিলাসবহুল বিজনেস হোটেল — মার্জিত রুম, ফাইন ডাইনিং, ধানমন্ডি কনভেনশন হল ও আন্তরিক আতিথেয়তাসহ ঢাকার প্রাণকেন্দ্রে।')}
             </p>
+            <div className="flex items-center gap-2 text-primary-foreground/50 text-xs">
+              <Clock size={12} />
+              <span>{t('Check-in 2 PM · Check-out 12 PM · 24h Reception', 'চেক-ইন ২টা · চেক-আউট ১২টা · ২৪ঘণ্টা রিসেপশন')}</span>
+            </div>
           </div>
 
           <div>
@@ -50,18 +53,33 @@ const Footer = () => {
                 </button>
               ))}
             </div>
+            <div className="mt-6">
+              <h4 className="font-semibold mb-3 text-accent">{t('Inclusions', 'সুবিধাসমূহ')}</h4>
+              <ul className="space-y-1 text-sm text-primary-foreground/60">
+                <li>✓ {t('Complimentary Breakfast', 'বিনামূল্যে ব্রেকফাস্ট')}</li>
+                <li>✓ {t('Welcome Drink & Mineral Water', 'ওয়েলকাম ড্রিংক ও মিনারেল ওয়াটার')}</li>
+                <li>✓ {t('Free High-Speed Wi-Fi', 'ফ্রি হাই-স্পিড ওয়াই-ফাই')}</li>
+                <li>✓ {t('Free Parking', 'ফ্রি পার্কিং')}</li>
+                <li>✓ {t('24/7 Room Service', '২৪/৭ রুম সার্ভিস')}</li>
+              </ul>
+            </div>
           </div>
 
           <div>
             <h4 className="font-semibold mb-4 text-accent">{t('Contact', 'যোগাযোগ')}</h4>
             <div className="space-y-3 text-sm text-primary-foreground/70">
               <div className="flex items-center gap-2">
-                <Phone size={14} />
-                <a href="tel:+8801631317777" className="hover:text-accent transition-colors">+880 1631-317777</a>
+                <Phone size={14} className="flex-shrink-0" />
+                <div>
+                  <a href="tel:+8801718624234" className="hover:text-accent transition-colors block">+880 1718-624234</a>
+                  <a href="tel:+8801617448558" className="hover:text-accent transition-colors block">+880 1617-448558</a>
+                </div>
               </div>
               <div className="flex items-center gap-2">
-                <MessageCircle size={14} />
-                <a href="https://wa.me/8801721118989" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">+880 1721-118989</a>
+                <MessageCircle size={14} className="flex-shrink-0" />
+                <a href="https://wa.me/8801718624234" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+                  +880 1718-624234 (WhatsApp)
+                </a>
               </div>
               <div className="flex items-start gap-2">
                 <MapPin size={14} className="mt-0.5 flex-shrink-0" />

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Tag, Heart, Users, Sparkles, Check, Building2 } from 'lucide-react';
+import { Tag, Heart, Users, Building2, Check } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 
@@ -8,18 +8,18 @@ const offers = [
     icon: Heart,
     badgeEn: 'Most Popular', badgeBn: 'জনপ্রিয়',
     titleEn: 'Honeymoon Package', titleBn: 'হানিমুন প্যাকেজ',
-    priceEn: '৳15,500 / 2 nights', priceBn: '৳১৫,৫০০ / ২ রাত',
-    perksEn: ['Deluxe couple room', 'Romantic bed setup', 'Complimentary breakfast', 'Candlelight dinner', '15% off restaurant'],
-    perksBn: ['ডিলাক্স কাপল রুম', 'রোমান্টিক বেড সেটআপ', 'বিনামূল্যে ব্রেকফাস্ট', 'ক্যান্ডেল-লাইট ডিনার', 'রেস্তোরাঁয় ১৫% ছাড়'],
+    priceEn: '৳8,500 / 2 nights', priceBn: '৳৮,৫০০ / ২ রাত',
+    perksEn: ['Deluxe room with breakfast', 'Romantic bed decoration', 'Welcome drink & mineral water', 'Candlelight dinner arrangement', 'Complimentary cake'],
+    perksBn: ['ব্রেকফাস্টসহ ডিলাক্স রুম', 'রোমান্টিক বেড ডেকোরেশন', 'ওয়েলকাম ড্রিংক ও মিনারেল ওয়াটার', 'ক্যান্ডেল-লাইট ডিনার ব্যবস্থা', 'কমপ্লিমেন্টারি কেক'],
     accent: 'accent',
   },
   {
     icon: Users,
     badgeEn: 'Best Value', badgeBn: 'সেরা ভ্যালু',
     titleEn: 'Family Stay', titleBn: 'ফ্যামিলি স্টে',
-    priceEn: '৳18,500 / 2 nights', priceBn: '৳১৮,৫০০ / ২ রাত',
-    perksEn: ['Spacious twin room', 'Breakfast for 4', 'Free airport pickup', 'Late checkout', 'City tour assistance'],
-    perksBn: ['প্রশস্ত টুইন রুম', '৪ জনের ব্রেকফাস্ট', 'ফ্রি এয়ারপোর্ট পিকআপ', 'লেট চেকআউট', 'সিটি ট্যুর সহায়তা'],
+    priceEn: '৳12,000 / 2 nights', priceBn: '৳১২,০০০ / ২ রাত',
+    perksEn: ['Spacious deluxe room', 'Breakfast for family', 'Free parking included', 'Late checkout 2 PM', 'Airport shuttle service'],
+    perksBn: ['প্রশস্ত ডিলাক্স রুম', 'পরিবারের জন্য ব্রেকফাস্ট', 'ফ্রি পার্কিং সহ', 'লেট চেকআউট ২টা পর্যন্ত', 'এয়ারপোর্ট শাটল সার্ভিস'],
     accent: 'primary',
   },
   {
@@ -27,8 +27,8 @@ const offers = [
     badgeEn: 'Corporate', badgeBn: 'কর্পোরেট',
     titleEn: 'Business Traveler', titleBn: 'বিজনেস ট্রাভেলার',
     priceEn: '15% OFF · 3+ nights', priceBn: '১৫% ছাড় · ৩+ রাত',
-    perksEn: ['Executive suite option', 'Daily breakfast', 'Free Wi-Fi & parking', 'Business center access', 'Priority laundry'],
-    perksBn: ['এক্সিকিউটিভ স্যুট অপশন', 'দৈনিক ব্রেকফাস্ট', 'ফ্রি ওয়াই-ফাই ও পার্কিং', 'বিজনেস সেন্টার অ্যাক্সেস', 'অগ্রাধিকার লন্ড্রি'],
+    perksEn: ['Executive room option', 'Daily breakfast included', 'Free Wi-Fi & parking', 'Business center access', 'Laundry service priority'],
+    perksBn: ['এক্সিকিউটিভ রুম অপশন', 'দৈনিক ব্রেকফাস্ট সহ', 'ফ্রি ওয়াই-ফাই ও পার্কিং', 'বিজনেস সেন্টার অ্যাক্সেস', 'অগ্রাধিকার লন্ড্রি সার্ভিস'],
     accent: 'gold',
   },
 ];
@@ -49,8 +49,8 @@ const OffersSection = () => {
           </h2>
           <div className="w-20 h-0.5 bg-accent mx-auto mb-5" />
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            {t('Save more when you book direct — exclusive deals you won\'t find elsewhere',
-               'সরাসরি বুক করলে আরও বেশি সাশ্রয় — অন্য কোথাও পাবেন না এমন এক্সক্লুসিভ অফার')}
+            {t('Save more when you book direct — exclusive deals at The Ambassador Hotel Dhanmondi',
+               'সরাসরি বুক করলে আরও বেশি সাশ্রয় — দি অ্যাম্বাসেডর হোটেল ধানমন্ডিতে এক্সক্লুসিভ অফার')}
           </p>
         </motion.div>
 
@@ -66,12 +66,10 @@ const OffersSection = () => {
                 <offer.icon size={12} />
                 {t(offer.badgeEn, offer.badgeBn)}
               </div>
-
               <h3 className="font-display text-3xl font-semibold text-foreground mb-1">{t(offer.titleEn, offer.titleBn)}</h3>
               <p className={`text-2xl font-bold mb-5 ${offer.accent === 'accent' ? 'text-accent' : offer.accent === 'gold' ? 'text-gold' : 'text-primary'}`}>
                 {t(offer.priceEn, offer.priceBn)}
               </p>
-
               <ul className="space-y-2.5 mb-6">
                 {offer.perksEn.map((_, j) => (
                   <li key={j} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -80,7 +78,6 @@ const OffersSection = () => {
                   </li>
                 ))}
               </ul>
-
               <Button onClick={scrollToBooking} className="w-full bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground font-semibold transition-colors">
                 {t('Book This Offer', 'এই অফার বুক করুন')}
               </Button>

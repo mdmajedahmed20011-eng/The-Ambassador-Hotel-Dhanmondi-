@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Star } from 'lucide-react';
+import { Star, Wifi, Coffee, Snowflake, Tv, Bath, Car } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
@@ -24,33 +24,33 @@ const fallbackImages = [roomDeluxe, roomTwin, roomSuite];
 const fallbackRooms: Room[] = [
   {
     id: '1',
-    name_en: 'Deluxe Couple Room',
-    name_bn: 'ডিলাক্স কাপল রুম',
-    description_en: 'Elegant AC room with king-size bed, ensuite bath and modern amenities — perfect for couples',
-    description_bn: 'কিং সাইজ বেড, এনস্যুট বাথ ও আধুনিক সুবিধাসহ মার্জিত এসি রুম — কাপলদের জন্য উপযুক্ত',
-    price: 4500,
+    name_en: 'Standard Room',
+    name_bn: 'স্ট্যান্ডার্ড রুম',
+    description_en: 'Comfortable AC room with all essential amenities including complimentary breakfast, welcome drink and mineral water — ideal for solo travelers and couples',
+    description_bn: 'বিনামূল্যে ব্রেকফাস্ট, ওয়েলকাম ড্রিংক ও মিনারেল ওয়াটারসহ সমস্ত প্রয়োজনীয় সুবিধাযুক্ত আরামদায়ক এসি রুম',
+    price: 3485,
     image_url: null,
-    features: ['AC', 'King Bed', 'Smart TV', 'Wi-Fi', 'Hot Water'],
+    features: ['AC', 'Smart TV', 'Wi-Fi', 'Hot Water', 'Breakfast Incl.'],
   },
   {
     id: '2',
-    name_en: 'Premium Twin Room',
-    name_bn: 'প্রিমিয়াম টুইন রুম',
-    description_en: 'Spacious twin-bed room with city view — ideal for friends, colleagues or families',
-    description_bn: 'শহরের দৃশ্যসহ প্রশস্ত টুইন-বেড রুম — বন্ধু, সহকর্মী বা পরিবারের জন্য আদর্শ',
-    price: 5500,
+    name_en: 'Deluxe Room',
+    name_bn: 'ডিলাক্স রুম',
+    description_en: 'Spacious deluxe room with premium furnishings, city view, and full complimentary amenities — perfect for business travelers and families',
+    description_bn: 'প্রিমিয়াম আসবাব, শহরের দৃশ্য ও সম্পূর্ণ বিনামূল্যে সুবিধাসহ প্রশস্ত ডিলাক্স রুম — ব্যবসায়িক ভ্রমণকারী ও পরিবারের জন্য আদর্শ',
+    price: 4034,
     image_url: null,
-    features: ['AC', 'Twin Beds', 'Smart TV', 'Wi-Fi', 'Sofa Lounge'],
+    features: ['AC', 'King Bed', 'Smart TV', 'Wi-Fi', 'City View', 'Breakfast'],
   },
   {
     id: '3',
     name_en: 'Executive Suite',
     name_bn: 'এক্সিকিউটিভ স্যুট',
-    description_en: 'Top-tier suite with separate lounge area, large windows and premium furnishings',
-    description_bn: 'আলাদা লাউঞ্জ এরিয়া, বড় জানালা ও প্রিমিয়াম আসবাবসহ শীর্ষস্থানীয় স্যুট',
-    price: 8500,
+    description_en: 'Top-tier suite with separate lounge, large windows, premium furnishings and exclusive amenities — the ultimate luxury experience',
+    description_bn: 'আলাদা লাউঞ্জ, বড় জানালা, প্রিমিয়াম আসবাব ও এক্সক্লুসিভ সুবিধাসহ শীর্ষস্থানীয় স্যুট — চূড়ান্ত বিলাসবহুল অভিজ্ঞতা',
+    price: 6500,
     image_url: null,
-    features: ['Lounge', 'King Bed', 'City View', 'Premium Bath', 'Mini Bar'],
+    features: ['Lounge', 'King Bed', 'City View', 'Premium Bath', 'Mini Bar', 'Breakfast'],
   },
 ];
 
@@ -72,6 +72,11 @@ const RoomsSection = () => {
   const scrollToBooking = () => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
   const formatPrice = (price: number) => `৳${price.toLocaleString()}`;
 
+  const amenityIcons: Record<string, React.ElementType> = {
+    'AC': Snowflake, 'Wi-Fi': Wifi, 'Smart TV': Tv, 'Breakfast': Coffee,
+    'Breakfast Incl.': Coffee, 'Hot Water': Bath, 'City View': Car,
+  };
+
   return (
     <section id="rooms" className="py-20 lg:py-28">
       <div className="container mx-auto px-4">
@@ -84,9 +89,14 @@ const RoomsSection = () => {
           </h2>
           <div className="w-20 h-0.5 bg-accent mx-auto mb-5" />
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            {t('Tastefully designed rooms with modern amenities and premium comfort',
-               'আধুনিক সুবিধা ও প্রিমিয়াম আরামসহ মার্জিতভাবে সাজানো রুম')}
+            {t('Tastefully designed rooms with modern amenities, complimentary breakfast & warm hospitality',
+               'আধুনিক সুবিধা, বিনামূল্যে ব্রেকফাস্ট ও আন্তরিক আতিথেয়তাসহ মার্জিতভাবে সাজানো রুম')}
           </p>
+          <div className="mt-4 inline-flex items-center gap-2 bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-medium">
+            <Coffee size={14} />
+            {t('All rooms include: Free Breakfast · Welcome Drink · Mineral Water · Wi-Fi',
+               'সব রুমে আছে: ফ্রি ব্রেকফাস্ট · ওয়েলকাম ড্রিংক · মিনারেল ওয়াটার · ওয়াই-ফাই')}
+          </div>
         </motion.div>
 
         <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true }}
@@ -101,6 +111,9 @@ const RoomsSection = () => {
                   loading="lazy" decoding="async" />
                 <div className="absolute top-4 right-4 bg-accent text-accent-foreground px-3 py-1.5 rounded-full text-sm font-bold shadow-lg">
                   {formatPrice(room.price)} / {t('night', 'রাত')}
+                </div>
+                <div className="absolute top-4 left-4 bg-primary/80 text-white px-2 py-1 rounded text-xs font-semibold backdrop-blur-sm">
+                  {t('Breakfast Incl.', 'ব্রেকফাস্ট সহ')}
                 </div>
               </div>
               <div className="p-6">

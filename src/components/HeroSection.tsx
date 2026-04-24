@@ -50,7 +50,7 @@ const HeroSection = () => {
                   <Star key={i} size={14} className={i < 4 ? 'fill-gold text-gold' : 'fill-gold/30 text-gold/50'} />
                 ))}
               </div>
-              <span className="text-white text-xs sm:text-sm font-medium">3.9 — Google Reviews</span>
+              <span className="text-white text-xs sm:text-sm font-medium">3.8 — 143 Google Reviews</span>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
@@ -59,7 +59,7 @@ const HeroSection = () => {
               className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass-dark text-white text-xs sm:text-sm"
             >
               <MapPin size={14} className="text-accent" />
-              {t('Dhanmondi 10/A', 'ধানমন্ডি ১০/এ')}
+              {t('Dhanmondi, Dhaka', 'ধানমন্ডি, ঢাকা')}
             </motion.div>
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
@@ -68,7 +68,7 @@ const HeroSection = () => {
               className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass-dark text-white text-xs sm:text-sm"
             >
               <Sparkles size={14} className="text-accent" />
-              {t('Bed & Breakfast', 'বেড অ্যান্ড ব্রেকফাস্ট')}
+              {t('Luxury & Comfort', 'বিলাসিতা ও আরাম')}
             </motion.div>
           </div>
 
@@ -80,14 +80,14 @@ const HeroSection = () => {
           </h1>
           <p className="text-base sm:text-xl md:text-2xl text-white/95 mb-3 sm:mb-4 font-body italic">
             {t(
-              'Where comfort meets elegance — in the heart of Dhanmondi',
-              'ধানমন্ডির প্রাণকেন্দ্রে — যেখানে আরাম মিশে যায় কুলীনতার সাথে'
+              'Elegant rooms, fine dining, and warm hospitality in Dhanmondi',
+              'ধানমন্ডিতে মার্জিত রুম, ফাইন ডাইনিং এবং আন্তরিক আতিথেয়তা'
             )}
           </p>
           <p className="text-xs sm:text-base text-white/75 mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed">
             {t(
-              'A modern day luxury business budget hotel located in Dhanmondi 10/A. Experience premium comfort, modern amenities, fine dining, and warm Bangladeshi hospitality in Dhaka.',
-              'ধানমন্ডি ১০/এ-তে অবস্থিত একটি আধুনিক বিলাসবহুল বিজনেস বাজেট হোটেল। ঢাকায় প্রিমিয়াম আরাম, আধুনিক সুযোগ-সুবিধা, ফাইন ডাইনিং এবং আন্তরিক বাঙালি আতিথেয়তার অভিজ্ঞতা নিন।'
+              'A modern day luxury business hotel located on Satmasjid Road. Experience premium comfort, modern amenities, fine dining at Dhanmondi Convention Hall, and warm Bangladeshi hospitality.',
+              'সাতমসজিদ রোডে অবস্থিত একটি আধুনিক বিলাসবহুল বিজনেস হোটেল। প্রিমিয়াম আরাম, আধুনিক সুযোগ-সুবিধা, ধানমন্ডি কনভেনশন হলে ফাইন ডাইনিং এবং আন্তরিক বাঙালি আতিথেয়তার অভিজ্ঞতা নিন।'
             )}
           </p>
 
